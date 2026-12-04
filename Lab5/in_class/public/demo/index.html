@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercise 2 - Socket.IO real-time demo</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header>
+    <h1>ShopAdmin <span class="tag">Exercise 2 demo</span></h1>
+    <div class="header-right">
+      <!-- Extended requirement: connection health indicator -->
+      <span id="socketStatus" class="socket-status offline" title="Socket.IO connection state">Offline</span>
+      <span id="who" class="who">Not logged in</span>
+    </div>
+  </header>
+
+  <section id="loginView" class="card">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <label>Email <input name="email" type="email" value="admin@example.com" required /></label>
+      <label>Password <input name="password" type="password" value="admin123" required /></label>
+      <button type="submit">Log in</button>
+    </form>
+    <p class="hint">Seed users: admin@example.com / admin123 · user@example.com / user123</p>
+  </section>
+
+  <main id="appView" hidden>
+    <section class="card">
+      <div class="row">
+        <h2>Products</h2>
+        <button id="logoutBtn" type="button" class="secondary">Log out</button>
+      </div>
+      <p class="hint">
+        This page joins the shared <code>products</code> room while it is open. Use a second browser
+        (or a private window) logged in as an admin and edit a product - the row updates here with no refresh.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Category</th><th class="num">Quantity</th><th class="num">Price</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody id="productRows"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Event log</h2>
+      <div id="log" class="log"></div>
+    </section>
+  </main>
+
+  <div id="toasts" class="toasts"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

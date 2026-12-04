@@ -1,0 +1,33 @@
+{
+  "name": "lab5-in-class",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lab 5 - In-class exercises: PM2 cluster, Socket.IO real-time updates, node-cron scheduled jobs",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "seed": "node src/seed.js",
+    "pm2:cluster": "pm2 start ecosystem.config.js --only shop-api",
+    "pm2:single": "pm2 start ecosystem.config.js --only shop-api-realtime",
+    "pm2:stop": "pm2 delete all"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.6.0",
+    "morgan": "^1.10.0",
+    "multer": "^2.0.0",
+    "node-cron": "^3.0.3",
+    "socket.io": "^4.7.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}
